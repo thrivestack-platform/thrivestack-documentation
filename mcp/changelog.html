@@ -81,15 +81,35 @@
                                 <section id="overview" class="content-section">
                     <div class="cl-stats">
                         <div class="cl-stat"><b>23</b><span>Tools at v1</span></div>
-                        <div class="cl-stat"><b>175</b><span>Added since v1</span></div>
-                        <div class="cl-stat"><b>198</b><span>Tools now</span></div>
+                        <div class="cl-stat"><b>176</b><span>Added since v1</span></div>
+                        <div class="cl-stat"><b>199</b><span>Tools now</span></div>
                         <div class="cl-stat"><b>0</b><span>Removed</span></div>
                     </div>
                     <p>ThriveStack has two MCP connectors: ThriveStack Citedby (AI Visibility) at <code>/mcp</code> and ThriveStack Revenue Intelligence at <code>/revenue-intelligence/mcp</code>. The counts above are across both. New tools are available on their connector&rsquo;s endpoint as soon as they are released. The directory listings (OpenAI, Claude and Cursor) pick up new tools after each platform reviews them, so a listing can show fewer tools than the endpoint.</p>
-                    <p>Tool names link to the <a href="tools.html">Tools Reference</a> when the tool is documented there. New tools are read-only except <a href="../revenue/mcp/tools.html#tool-create-account-segment"><code>create_account_segment</code></a>, which creates a segment, and the nine prompt and probe tools added on Nov 12, which change what a brand tracks or start probe runs.</p>
+                    <p>Tool names link to the <a href="tools.html">Tools Reference</a> when the tool is documented there. New tools are read-only except <a href="../revenue/mcp/tools.html#tool-create-account-segment"><code>create_account_segment</code></a>, which creates a segment, the nine prompt and probe tools added on Nov 12, which change what a brand tracks or start probe runs, and <a href="tools.html#tool-duplicate-prompts"><code>duplicate_prompts</code></a>, which adds tracked prompts.</p>
                 </section>
 
                 <div class="cl-timeline">
+                <article class="cl-entry" id="dec-9">
+                    <div class="cl-meta"><time>Dec 9, 2026</time><span class="cl-count">1 new tool</span></div>
+                    <div class="cl-main">
+                        <h2>Track a prompt in another country</h2>
+                        <p class="cl-lead">A prompt&rsquo;s country cannot be changed once it exists. <code>duplicate_prompts</code> copies tracked prompts into another country, so you can track the same question in a second market. It is documented in <a href="tools.html#manage-prompts">Managing Prompts &amp; Probe Runs</a>.</p>
+                    <div class="cl-group">
+                        <div class="cl-badge cl-added">Added &middot; 1</div>
+                        <ul class="cl-tools">
+                            <li><a class="cl-name" href="tools.html#tool-duplicate-prompts"><code>duplicate_prompts</code></a><span class="cl-desc">Copy tracked prompts into another country. Each copy takes a slot in your plan&rsquo;s prompt limit; nothing is copied if the limit would be exceeded.</span></li>
+                        </ul>
+                    </div>
+                    <div class="cl-group">
+                        <div class="cl-badge cl-changed">Changed</div>
+                        <ul class="cl-list">
+                            <li><a href="tools.html#tool-track-prompts"><code>track_prompts</code></a> and <a href="tools.html#tool-generate-suggested-prompts"><code>generate_suggested_prompts</code></a>: the descriptions now say a tracked prompt keeps the country it was suggested for, and that older suggestions keep theirs.</li>
+                            <li><a href="prompts.html#prompt-ai-visibility-analyst"><code>ai_visibility_analyst</code></a>: now knows that a prompt&rsquo;s country is fixed and points to <code>duplicate_prompts</code> for a second market.</li>
+                        </ul>
+                    </div>
+                    </div>
+                </article>
                 <article class="cl-entry" id="nov-17">
                     <div class="cl-meta"><time>Nov 17, 2026</time><span class="cl-count">6 new tools</span></div>
                     <div class="cl-main">
