@@ -82,8 +82,8 @@
                 </header>
 
                 <section id="overview" class="content-section">
-                    <p>This page documents <strong>70 tools</strong> of the ThriveStack MCP Server, and its one prompt. They cover your brands and brand kit, AI-search visibility and citations, the AI answers and sources behind each tracked prompt, probe runs, the sources AI answers draw on, your site&rsquo;s crawl and indexing health, page traffic and Google search performance, traffic attribution, AI crawler visits, AI revenue, the content audit, prompt research, content recommendations, managing your tracked prompts and probe runs, and the ChatGPT ads shown on your prompts.</p>
-                    <p><strong>59 of the 70 tools are read-only.</strong> The other 11 change things in your brand. <a href="#tool-save-content-recommendations"><code>save_content_recommendations</code></a> saves recommendations as <em>suggested</em> items for your team; it cannot approve, dismiss, assign or delete anything. The ten tools in <a href="#manage-prompts">Managing Prompts &amp; Probe Runs</a> move prompts between Suggested, Tracked and Archived, copy them into another country, generate new suggestions and topics, and start or repair probe runs. Your AI client may ask you to confirm before it runs any of them.</p>
+                    <p>This page documents <strong>71 tools</strong> of the ThriveStack MCP Server, and its one prompt. They cover your brands and brand kit, AI-search visibility and citations, the AI answers and sources behind each tracked prompt, probe runs, the sources AI answers draw on, your site&rsquo;s crawl and indexing health, page traffic and Google search performance, traffic attribution, AI crawler visits, AI revenue, the content audit, prompt research, content recommendations, managing your tracked prompts and probe runs, and the ChatGPT ads shown on your prompts.</p>
+                    <p><strong>59 of the 71 tools are read-only.</strong> The other 12 change things in your brand. <a href="#tool-save-content-recommendations"><code>save_content_recommendations</code></a> saves recommendations as <em>suggested</em> items for your team; it cannot approve, dismiss, assign or delete anything. The eleven tools in <a href="#manage-prompts">Managing Prompts &amp; Probe Runs</a> move prompts between Suggested, Tracked and Archived, copy them into another country, rewrite a tracked prompt&rsquo;s wording, generate new suggestions and topics, and start or repair probe runs. Your AI client may ask you to confirm before it runs any of them.</p>
                     <p>None of these tools take a <code>project_id</code> or similar tenant parameter. Your product and environment are resolved automatically from how you authenticated (OAuth session or Personal Access Token) &mdash; see <a href="setup.html">Setup</a>.</p>
                     <p>Your AI assistant calls these automatically based on your questions. Each section opens with an <strong>Example prompts</strong> dropdown, with a sample question for every tool in it. The server also provides one prompt, <code>ai_visibility_analyst</code>, a ready-made content-strategy analysis &mdash; see <a href="prompts.html">Prompts</a>. It does not expose any MCP resources.</p>
                 </section>
@@ -1139,20 +1139,22 @@
                             <tr><td>Tracked &rarr; Archived</td><td><a href="#tool-archive-prompts"><code>archive_prompts</code></a></td></tr>
                             <tr><td>Archived &rarr; Tracked</td><td><a href="#tool-reactivate-prompts"><code>reactivate_prompts</code></a></td></tr>
                             <tr><td>Tracked &rarr; also tracked in another country</td><td><a href="#tool-duplicate-prompts"><code>duplicate_prompts</code></a></td></tr>
+                            <tr><td>Tracked &rarr; new wording</td><td><a href="#tool-edit-prompt"><code>edit_prompt</code></a></td></tr>
                             <tr><td>Suggested &rarr; dismissed</td><td><a href="#tool-reject-suggested-prompts"><code>reject_suggested_prompts</code></a></td></tr>
                         </tbody>
                     </table>
                     <ul>
                         <li>Tracking gives a prompt a <strong>new id</strong>. <code>track_prompts</code> returns the new ids in <code>tracked_prompts</code>; use those for any later call.</li>
                         <li>A prompt&rsquo;s <strong>country cannot be changed</strong>. A suggested prompt keeps the country it was written for when you track it. To track a question in another country, use <code>duplicate_prompts</code>, or <code>generate_suggested_prompts</code> with that country.</li>
+                        <li>Only a <strong>tracked</strong> prompt can be edited. To change the wording of an archived prompt, <code>reactivate_prompts</code> it first (that needs a free slot in your plan), then use <code>edit_prompt</code>.</li>
                         <li>Changes to tracked prompts apply from the <strong>next</strong> probe run, never to one already in progress.</li>
                         <li>Your plan sets how many prompts you can track. When tracking, reactivating or duplicating would go over it, nothing is changed and the call returns an error saying so.</li>
-                        <li>Your AI client may ask you to confirm before it runs a tool that changes things. Nothing here permanently deletes a tracked or archived prompt: only suggestions can be dismissed or replaced.</li>
+                        <li>Your AI client may ask you to confirm before it runs a tool that changes things. Nothing here permanently deletes a tracked or archived prompt: only suggestions can be dismissed or replaced, and <code>edit_prompt</code> replaces a prompt&rsquo;s old wording.</li>
                     </ul>
 
                     <details class="tools-dropdown tool-examples" id="examples-manage-prompts">
                         <summary class="tools-dropdown__summary">
-                            <span>Example prompts <span class="tool-examples__count">&middot; 10 tools</span></span>
+                            <span>Example prompts <span class="tool-examples__count">&middot; 11 tools</span></span>
                             <i class="fa-solid fa-chevron-down tools-dropdown__chevron"></i>
                         </summary>
                         <div class="tools-dropdown__content">
@@ -1162,6 +1164,7 @@
                                     <div class="query-examples__tool-pair"><div class="query-examples__tool-name"><a href="#tool-archive-prompts"><code>archive_prompts</code></a></div><div class="tool-examples__prompts"><p>&ldquo;Archive the two tracked prompts about legacy pricing for acme.com. I don&rsquo;t want them in the next run.&rdquo;</p></div></div>
                                     <div class="query-examples__tool-pair"><div class="query-examples__tool-name"><a href="#tool-reactivate-prompts"><code>reactivate_prompts</code></a></div><div class="tool-examples__prompts"><p>&ldquo;Bring back the archived prompts about integrations for acme.com.&rdquo;</p></div></div>
                                     <div class="query-examples__tool-pair"><div class="query-examples__tool-name"><a href="#tool-duplicate-prompts"><code>duplicate_prompts</code></a></div><div class="tool-examples__prompts"><p>&ldquo;Track the same two pricing prompts for acme.com in Germany too.&rdquo;</p><p>&ldquo;Copy our tracked prompts about integrations into the UK market.&rdquo;</p></div></div>
+                                    <div class="query-examples__tool-pair"><div class="query-examples__tool-name"><a href="#tool-edit-prompt"><code>edit_prompt</code></a></div><div class="tool-examples__prompts"><p>&ldquo;Change the tracked prompt about WhatsApp free trials for acme.com to &lsquo;What is the best WhatsApp integration for HubSpot?&rsquo;&rdquo;</p></div></div>
                                     <div class="query-examples__tool-pair"><div class="query-examples__tool-name"><a href="#tool-reject-suggested-prompts"><code>reject_suggested_prompts</code></a></div><div class="tool-examples__prompts"><p>&ldquo;Dismiss the suggested prompts about careers pages for acme.com. They aren&rsquo;t relevant to us.&rdquo;</p></div></div>
                                     <div class="query-examples__tool-pair"><div class="query-examples__tool-name"><a href="#tool-generate-suggested-prompts"><code>generate_suggested_prompts</code></a></div><div class="tool-examples__prompts"><p>&ldquo;Suggest 5 new prompts for the &ldquo;Pricing&rdquo; topic on acme.com.&rdquo;</p><p>&ldquo;Write 3 suggested prompts for acme.com&rsquo;s &ldquo;Integrations&rdquo; topic for buyers in Germany, in German.&rdquo;</p></div></div>
                                     <div class="query-examples__tool-pair"><div class="query-examples__tool-name"><a href="#tool-suggest-more-topics"><code>suggest_more_topics</code></a></div><div class="tool-examples__prompts"><p>&ldquo;Suggest a new topic for acme.com that we aren&rsquo;t covering yet.&rdquo;</p><p>&ldquo;Replace the suggested topic &ldquo;Crawl Budget Optimization&rdquo; for acme.com with a different one.&rdquo;</p></div></div>
@@ -1211,6 +1214,17 @@
                                 <tr><td><code>ids</code></td><td>string[]</td><td>Yes</td><td>Ids of the tracked prompts to copy, as listed by <code>get_domain_prompts</code> with status <code>active</code> (max 100)</td></tr>
                                 <tr><td><code>country</code></td><td>string</td><td>Yes</td><td>Country to copy the prompts into: an ISO country code such as DE, or a country name such as Germany</td></tr>
                                 <tr><td><code>language</code></td><td>string</td><td>No</td><td>Language the copies are labelled with, a language name such as German. Leave it out to keep each prompt&rsquo;s own language. The prompt text is copied as it is, not translated.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-edit-prompt"><code>edit_prompt</code></h3>
+                    <p>Changes the wording of one tracked prompt of a brand. The prompt keeps its id, topic, country, language and persona, and the results already collected for it stay with it; only the question text changes, and the old wording is replaced (it is returned as <code>previous_text</code>). Buyers intent and branding are worked out again from the new wording. An archived prompt cannot be edited: <a href="#tool-reactivate-prompts"><code>reactivate_prompts</code></a> it first. The new wording may not match another prompt of the same country, tracked or archived, and is at most 500 characters. Sending the prompt&rsquo;s current wording changes nothing. The new wording is asked from the next probe run, not the one in progress. A prompt&rsquo;s country cannot be changed. Returns <code>id</code>, <code>topic</code>, <code>text</code>, <code>previous_text</code>, <code>country</code>, <code>language</code>, <code>buyers_intent</code>, <code>branding</code> and <code>changed</code> (false when nothing was written).</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                                <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>Brand domain the prompt belongs to, e.g. acme.com</td></tr>
+                                <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>Id of the tracked prompt, as listed by <code>get_domain_prompts</code> with status <code>active</code></td></tr>
+                                <tr><td><code>text</code></td><td>string</td><td>Yes</td><td>The new wording of the prompt: the question as a buyer would ask an AI assistant, at most 500 characters</td></tr>
                         </tbody>
                     </table>
 
